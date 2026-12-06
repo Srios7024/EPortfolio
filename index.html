@@ -8,6 +8,18 @@
     <title>Sarah Rios-Powell</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/1984fd1221.js" crossorigin="anonymous"></script>
+    <script src="index.js"></script>
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function() {
+      emailjs.init({
+        publicKey: "9w8lCuLbsZoDFvjSU",
+      });
+   })();
+</script>
+
 </head>
 
 <body>
@@ -78,31 +90,61 @@
         <div class="modal">
             <div class="modal__half modal__about">
             <h3 class="modal__title modal__title--about">Here's a bit about me</h3>
-            <h4 class="modal__sub-title modal__sub-title--about"></h4>
+            <h4 class="modal__sub-title modal__sub-title--about">Frontend Software Engineer</h4>
             <p class="modal__para">
-             I am a 36 year-old American frontend software engineer with a strong passion for developing websites with
-             great user experiences.
+             I am a 36 year-old American <b class="orange">frontend software engineer</b> with a strong passion for developing websites with
+             great <b class="orange">user experiences</b>.
              <br>
              I recently compelted a program with frontend simplfied. Prior to that, I obtained my bachelor's degree in information technology. I have always had a passion for technology and decided to pursue a career in software engineering.
-              I am currently seeking a position as a software engineer where I can continue to grow and develop my skills. 
+              I am currently seeking a position as a software engineer where I can <b class="orange">continue</b> to <b class="orange">grow</b> and <b class="orange">develop</b> my skills. 
             </p>
             <div class="modal__languages">
                 <figure class="modal__language">
-                    <img src="./assets/Javascript.png" alt="">                    
+                    <img src="./assets/Javascript.jpeg" alt="">
+                    <span class="language__name">JavaScript</span>                  
                 </figure>
                 <figure class="modal__language">
-                     <img src="./assets/HTML.png" alt="">    
-                </figure>
+                     <img src="./assets/HTML.png" alt="">  
+                     <span class="language__name">HTML</span>     
+                </figure>   
                 <figure class="modal__language">
-                    <img src="./assets/CSS.png" alt="">
-                </figure>
-                <figure class="modal__language">
-                    <img src="./assets/React.png" alt="">
-                </figure>             
+                     <img src="./assets/CSS.jpeg" alt="">    
+                     <span class="language__name">CSS</span>    
+                </figure>                    
+            </div>
             </div>
           <div class="modal__half modal__contact">
-            Let's have a chat!
+            <h3 class="modal__title modal__title--contact">
+                Let's have a chat!
+            </h3>
+            <h3 class="modal__sub-title modal__sub-title--contact">
+                I'm currenlty open to new opportunities and would love to hear from you. Please feel free to reach out to me via email.
+            </h3>
+            <form id="contact__form" onsubmit="contact(event)">
+                <div class="form__item">
+                    <label class="form__item--label">Name</label>
+                    <input class="input" name="user_name" type="text" required></input>
+                </div>
+                <div class="form__item">
+                    <label class="form__item--label">Email</label>
+                    <input class="input" name="user_email" type="email" required></input>
+                </div>
+                <div class="form__item">
+                    <label class="form__item--label">Message</label>
+                    <textarea class="input" name="message" type="text" required></textarea>
+                </div>
+                <button id="contact__submit" class="form__submit">
+                    Send it my way
+                </button>
+            </form>
+            <div class="modal__overlay modal__overlay--loading">
+              <i class="fas fa-spinner"></i>  
           </div>
+          <div class="modal__overlay modal__overlay--success">
+            Thanks for the message! Looking forward to speaking to you soon.
+        </div>
+        </div>
+        <i class="fas fa-times modal__exit click"></i>
         </div>
     </section>
     <section id="projects">
